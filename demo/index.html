@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clovis | demonstração com dados fictícios</title>
+<style>
+  :root {
+    --rosa: #ff3ea5;
+    --ciano: #00f0ff;
+    --amarelo: #ffe600;
+    --lima: #b6ff00;
+    --laranja: #ff8a00;
+    --roxo: #7b2cff;
+    --tinta: #0b0420;
+    --texto: #fff7e8;
+    --texto-suave: #d9c9ff;
+    --fundo: #07021a;
+    --contorno: 3px solid #000;
+    --sombra: 8px 8px 0 #000;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    font-size: 17px;
+  }
+
+  /* ---------- cosmos ---------- */
+  .cosmos { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+  .nebulosa {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
+    animation: deriva 38s ease-in-out infinite alternate;
+  }
+  .n1 { width: 60vw; height: 60vw; left: -15vw; top: -20vw; background: radial-gradient(circle, var(--roxo), transparent 65%); }
+  .n2 { width: 50vw; height: 50vw; right: -10vw; top: 10vh; background: radial-gradient(circle, var(--rosa), transparent 65%); animation-duration: 46s; animation-delay: -12s; }
+  .n3 { width: 55vw; height: 55vw; left: 25vw; bottom: -30vw; background: radial-gradient(circle, #00a8b8, transparent 65%); animation-duration: 52s; animation-delay: -25s; }
+  .n4 { width: 30vw; height: 30vw; left: 8vw; bottom: 5vh; background: radial-gradient(circle, var(--laranja), transparent 65%); opacity: .3; animation-duration: 41s; }
+  @keyframes deriva {
+    0% { transform: translate(0,0) scale(1) rotate(0deg); }
+    100% { transform: translate(6vw,4vh) scale(1.15) rotate(40deg); }
+  }
+  #estrelas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .planeta {
+    position: absolute; border-radius: 50%; border: var(--contorno);
+    box-shadow: inset -18px -14px 0 rgba(0,0,0,.35), 6px 6px 0 #000;
+  }
+  .p1 { width: 120px; height: 120px; right: 4vw; bottom: 8vh;
+        background: repeating-linear-gradient(160deg, var(--lima) 0 14px, var(--amarelo) 14px 28px, var(--laranja) 28px 42px);
+        animation: orbita 30s ease-in-out infinite alternate; }
+  .p1::after { content: ""; position: absolute; left: -40px; right: -40px; top: 48%; height: 16px;
+        border: var(--contorno); border-radius: 50%; background: var(--rosa); transform: rotate(-14deg); z-index: -1; }
+  .p2 { width: 54px; height: 54px; right: 30vw; top: 6vh; background: var(--ciano);
+        animation: orbita 22s ease-in-out infinite alternate-reverse; }
+  @keyframes orbita { to { transform: translate(-30px, 20px) rotate(25deg); } }
+
+  /* ---------- layout ---------- */
+  .palco {
+    position: relative; z-index: 1; height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 26px;
+    padding: 34px 44px 30px;
+  }
+
+  .topo { grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .hora {
+    font-family: "Righteous", sans-serif; font-size: 92px; line-height: .9; letter-spacing: 2px;
+    color: var(--amarelo);
+    text-shadow: 4px 4px 0 var(--rosa), 8px 8px 0 #000;
+  }
+  .data { font-size: 22px; font-weight: 600; color: var(--texto-suave); margin-top: 8px; text-transform: lowercase; }
+  .saudacao {
+    font-family: "Righteous", sans-serif; font-size: 30px; text-align: right; color: var(--ciano);
+    text-shadow: 3px 3px 0 #000;
+  }
+  .saudacao small { display: block; font-family: "Fredoka", sans-serif; font-size: 16px; color: var(--texto-suave); text-shadow: none; }
+
+  .coluna { display: flex; flex-direction: column; gap: 26px; min-height: 0; }
+
+  /* ---------- cartões ---------- */
+  .cartao {
+    position: relative;
+    background: var(--tinta);
+    border: var(--contorno);
+    border-radius: 28px 34px 26px 40px / 34px 26px 38px 28px;
+    box-shadow: var(--sombra);
+    padding: 20px 22px 18px;
+    min-height: 0;
+    display: flex; flex-direction: column;
+  }
+  .cartao.flex { flex: 0 1 auto; }
+  .coluna { justify-content: center; }
+  .cartao { padding-top: 26px; }
+  .cartao h2 {
+    font-family: "Righteous", sans-serif; font-weight: 400; font-size: 23px; letter-spacing: .5px;
+    display: inline-flex; align-items: center; gap: 10px;
+    align-self: flex-start;
+    padding: 4px 16px 6px; margin: -36px 0 12px -6px;
+    border: var(--contorno); border-radius: 999px;
+    box-shadow: 4px 4px 0 #000;
+    color: #000;
+  }
+  .rosa h2 { background: var(--rosa); }
+  .ciano h2 { background: var(--ciano); }
+  .amarelo h2 { background: var(--amarelo); }
+  .lima h2 { background: var(--lima); }
+  .laranja h2 { background: var(--laranja); }
+  .laranja { box-shadow: 8px 8px 0 #000, 0 0 40px -8px var(--laranja); }
+  #noticias .lista li { display: block; }
+  #noticias .lista .sub { margin-top: 1px; }
+  #noticias .lista a { color: inherit; text-decoration: none; }
+  #noticias .lista a:hover .titulo { color: var(--amarelo); }
+  .rosa { box-shadow: 8px 8px 0 #000, 0 0 40px -8px var(--rosa); }
+  .ciano { box-shadow: 8px 8px 0 #000, 0 0 40px -8px var(--ciano); }
+  .amarelo { box-shadow: 8px 8px 0 #000, 0 0 40px -8px var(--amarelo); }
+  .lima { box-shadow: 8px 8px 0 #000, 0 0 40px -8px var(--lima); }
+
+  .lista { list-style: none; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+  .lista li { display: flex; gap: 12px; align-items: baseline; line-height: 1.25; }
+  .lista .quando {
+    flex: none; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ciano); min-width: 58px;
+  }
+  .lista .titulo { font-weight: 600; }
+  .lista .sub { display: block; font-size: 14px; color: var(--texto-suave); font-weight: 400; }
+  .lista .de { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; border: 2px solid #000; background: var(--rosa); align-self: flex-start; }
+  .vazio { color: var(--texto-suave); font-style: italic; }
+  .rodape { margin-top: auto; padding-top: 10px; font-size: 12.5px; color: var(--texto-suave); opacity: .8; }
+
+  /* mercado */
+  .ibov { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ibov .valor { font-family: "Righteous", sans-serif; font-size: 36px; color: var(--amarelo); text-shadow: 3px 3px 0 #000; }
+  .chip {
+    display: inline-block; padding: 1px 10px 2px; border-radius: 999px; border: 2px solid #000;
+    font-weight: 700; font-size: 15px; color: #000; font-variant-numeric: tabular-nums;
+  }
+  .chip.sobe { background: var(--lima); }
+  .chip.desce { background: var(--laranja); }
+  .chip.neutro { background: var(--texto-suave); }
+  .movers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .movers h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--texto-suave); grid-column: span 1; }
+  .movers .linha { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+
+  /* ---------- Clovis ---------- */
+  .centro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 0; }
+  .clovis {
+    position: relative; width: min(340px, 30vh); aspect-ratio: 1; cursor: pointer;
+    background: none; border: 0; padding: 0;
+  }
+  .clovis .halo {
+    position: absolute; inset: -14%; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--rosa), var(--amarelo), var(--lima), var(--ciano), var(--roxo), var(--rosa));
+    filter: blur(28px); opacity: .55;
+    animation: gira 14s linear infinite;
+  }
+  .clovis .corpo {
+    position: absolute; inset: 0;
+    border: 4px solid #000;
+    background:
+      radial-gradient(circle at 30% 28%, rgba(255,255,255,.55) 0 8%, transparent 9%),
+      conic-gradient(from 90deg, var(--rosa), var(--laranja), var(--amarelo), var(--lima), var(--ciano), var(--roxo), var(--rosa));
+    box-shadow: 10px 10px 0 #000, inset -22px -20px 0 rgba(0,0,0,.28);
+    animation: respira 9s ease-in-out infinite, gira-lento 40s linear infinite;
+    border-radius: 58% 42% 55% 45% / 46% 58% 42% 54%;
+  }
+  .clovis .olho {
+    position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    background: var(--texto); border: 4px solid #000; border-radius: 50%;
+    box-shadow: 5px 5px 0 #000;
+    display: grid; place-items: center;
+    animation: pisca 7s infinite;
+  }
+  .clovis .iris {
+    width: 56%; aspect-ratio: 1; border-radius: 50%; border: 3px solid #000;
+    background: radial-gradient(circle at 35% 35%, #fff 0 12%, transparent 13%), radial-gradient(circle, #000 0 30%, var(--roxo) 31% 60%, var(--ciano) 61%);
+    transition: transform .25s;
+  }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  @keyframes gira-lento { to { filter: hue-rotate(360deg); } }
+  @keyframes respira {
+    0%,100% { border-radius: 58% 42% 55% 45% / 46% 58% 42% 54%; transform: scale(1); }
+    33% { border-radius: 44% 56% 40% 60% / 58% 42% 57% 43%; transform: scale(1.03); }
+    66% { border-radius: 52% 48% 62% 38% / 40% 55% 45% 60%; transform: scale(.98); }
+  }
+  @keyframes pisca { 0%, 94%, 100% { transform: translate(-50%,-50%) scaleY(1); } 96% { transform: translate(-50%,-50%) scaleY(.08); } }
+
+  /* estados */
+  .clovis[data-estado="ouvindo"] .halo { opacity: .95; animation-duration: 4s; }
+  .clovis[data-estado="ouvindo"] .iris { transform: scale(1.18); }
+  .clovis[data-estado="pensando"] .corpo { animation: respira 2.2s ease-in-out infinite, gira-lento 6s linear infinite; }
+  .clovis[data-estado="pensando"] .iris { animation: olhar 1.6s ease-in-out infinite; }
+  .clovis[data-estado="falando"] .corpo { animation: fala .38s ease-in-out infinite alternate, gira-lento 20s linear infinite; }
+  .clovis[data-estado="offline"] { filter: grayscale(.85) brightness(.7); }
+  @keyframes olhar { 0%,100% { transform: translateX(-28%); } 50% { transform: translateX(28%); } }
+  @keyframes fala { from { transform: scale(1); } to { transform: scale(1.06) rotate(2deg); } }
+
+  .nome {
+    font-family: "Righteous", sans-serif; font-size: 44px; letter-spacing: 6px; color: var(--rosa);
+    text-shadow: 3px 3px 0 var(--ciano), 6px 6px 0 #000;
+  }
+  .status { font-weight: 600; color: var(--texto-suave); text-align: center; min-height: 1.3em; }
+  .balao {
+    position: relative; max-width: 100%; width: 100%;
+    background: var(--texto); color: #000; border: var(--contorno); border-radius: 26px 30px 28px 22px;
+    box-shadow: var(--sombra); padding: 14px 18px; font-size: 16.5px; line-height: 1.35;
+    max-height: 26vh; overflow: hidden;
+  }
+  .balao::before {
+    content: ""; position: absolute; top: -17px; left: 50%; width: 26px; height: 26px; transform: translateX(-50%) rotate(45deg);
+    background: var(--texto); border-left: var(--contorno); border-top: var(--contorno);
+  }
+  .balao .pergunta { font-size: 14px; font-weight: 600; color: #6b2a8f; margin-bottom: 4px; }
+  .balao[hidden] { display: none; }
+
+  @media (max-width: 1100px) {
+    body { overflow: auto; }
+    html, body { height: auto; }
+    .palco { grid-template-columns: 1fr; padding: 24px 16px; height: auto; }
+    .topo { flex-direction: column; align-items: flex-start; }
+    .saudacao { text-align: left; }
+    .hora { font-size: 64px; }
+    .centro { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="cosmos" aria-hidden="true">
+    <div class="nebulosa n1"></div><div class="nebulosa n2"></div><div class="nebulosa n3"></div><div class="nebulosa n4"></div>
+    <canvas id="estrelas"></canvas>
+    <div class="planeta p1"></div><div class="planeta p2"></div>
+  </div>
+
+  <main class="palco">
+    <header class="topo">
+      <div>
+        <div class="hora" id="hora">--:--</div>
+        <div class="data" id="data"></div>
+      </div>
+      <div class="saudacao" id="saudacao">Olá, visitante<small>demonstração com dados fictícios</small></div>
+    </header>
+
+    <section class="coluna">
+      <article class="cartao ciano flex" id="agenda">
+        <h2>☾ Agenda</h2>
+        <ul class="lista" id="agenda-lista"><li class="vazio">carregando…</li></ul>
+        <div class="rodape" id="agenda-rodape"></div>
+      </article>
+      <article class="cartao rosa flex" id="emails">
+        <h2>✉ E-mails</h2>
+        <ul class="lista" id="emails-lista"><li class="vazio">carregando…</li></ul>
+        <div class="rodape" id="emails-rodape"></div>
+      </article>
+      <article class="cartao lima" id="passos">
+        <h2>✶ Próximos passos</h2>
+        <ul class="lista" id="passos-lista"><li class="vazio">carregando…</li></ul>
+      </article>
+    </section>
+
+    <section class="centro">
+      <button class="clovis" id="clovis" data-estado="offline" title="Clique para falar com o Clovis" aria-label="Falar com o Clovis">
+        <span class="halo"></span>
+        <span class="corpo"></span>
+        <span class="olho"><span class="iris"></span></span>
+      </button>
+      <div class="nome">CLOVIS</div>
+      <div class="status" id="status">conectando…</div>
+      <div class="balao" id="balao" hidden>
+        <div class="pergunta" id="balao-pergunta"></div>
+        <div id="balao-resposta"></div>
+      </div>
+    </section>
+
+    <section class="coluna">
+      <article class="cartao amarelo" id="mercado">
+        <h2>$ Mercado B3</h2>
+        <div class="ibov"><span class="valor" id="ibov-valor">—</span><span id="ibov-var"></span><span class="sub" id="ibov-nome" style="color:var(--texto-suave)">Índice fictício</span></div>
+        <div class="movers" id="movers"></div>
+        <div class="rodape" id="mercado-rodape"></div>
+      </article>
+      <article class="cartao laranja flex" id="noticias">
+        <h2>✺ Notícias do mercado</h2>
+        <ul class="lista" id="noticias-lista"><li class="vazio">carregando…</li></ul>
+      </article>
+    </section>
+  </main>
+
+<script>
+// DEMONSTRAÇÃO: substitui o servidor local do Clovis por respostas fictícias.
+(() => {
+  const ha = (min) => new Date(Date.now() - min * 60000).toISOString();
+  const as = (h, m = 0) => { const d = new Date(); d.setHours(h, m, 0, 0); return d.toISOString(); };
+  let estado = { estado: 'dormindo', pergunta: '', resposta: '', aviso: '' };
+  const respostas = {
+    '/api/painel': () => ({
+      gerado_em: ha(4), emails_total: 12,
+      agenda: [
+        { titulo: 'Reunião de acompanhamento', inicio: as(10), local: 'Online' },
+        { titulo: 'Revisão do pipeline', inicio: as(14, 30) },
+        { titulo: 'Estudo: modelagem de dados', inicio: as(19) },
+      ],
+      emails: [
+        { de: 'Equipe Exemplo', assunto: 'Relatório semanal disponível', quando: ha(35) },
+        { de: 'Contato Fictício', assunto: 'Dúvida sobre o dashboard', quando: ha(140) },
+      ],
+      proximos_passos: ['Validar a carga de dados', 'Publicar o novo indicador', 'Documentar as regras de negócio'],
+    }),
+    '/api/mercado': () => ({
+      ibov: { ticker: 'DEMO', preco: 100000, var_dia_pct: 0.85 },
+      altas: [{ ticker: 'DEMA3', var_dia_pct: 3.1 }, { ticker: 'DEMB4', var_dia_pct: 2.4 }, { ticker: 'DEMC3', var_dia_pct: 1.7 }],
+      baixas: [{ ticker: 'DEMX3', var_dia_pct: -2.2 }, { ticker: 'DEMY4', var_dia_pct: -1.5 }, { ticker: 'DEMZ11', var_dia_pct: -0.6 }],
+      pregao: ha(20), gerado_em: ha(3),
+    }),
+    '/api/noticias': () => [
+      { titulo: 'Notícia fictícia sobre o mercado', fonte: 'Fonte Exemplo', quando: ha(18) },
+      { titulo: 'Outra manchete de demonstração', fonte: 'Fonte Exemplo', quando: ha(52) },
+      { titulo: 'Texto ilustrativo para a tela', fonte: 'Fonte Exemplo', quando: ha(95) },
+    ],
+    '/api/estado': () => estado,
+  };
+  function conversa() {
+    const pergunta = 'como está o meu dia?';
+    estado = { estado: 'ouvindo', pergunta: '', resposta: '' };
+    setTimeout(() => { estado = { estado: 'pensando', pergunta, resposta: '' }; }, 1800);
+    setTimeout(() => { estado = { estado: 'falando', pergunta, resposta: 'Você tem três compromissos hoje. O primeiro é às dez da manhã.' }; }, 4000);
+    setTimeout(() => { estado = { ...estado, estado: 'dormindo' }; }, 9000);
+  }
+  window.fetch = async (url, op = {}) => {
+    if (url === '/api/ouvir' && op.method === 'POST') { conversa(); return new Response('{"ok":true}'); }
+    const r = respostas[url];
+    return r ? new Response(JSON.stringify(r())) : new Response('{}', { status: 404 });
+  };
+})();
+</script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fmtHora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const fmtData = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const num = (v, d = 2) => v == null ? '—' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ---------- relógio ----------
+  function relogio() {
+    const agora = new Date();
+    $('hora').textContent = fmtHora.format(agora);
+    $('data').textContent = fmtData.format(agora);
+    const h = agora.getHours();
+    const s = h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    $('saudacao').firstChild.textContent = s + ', visitante';
+  }
+  relogio(); setInterval(relogio, 1000 * 15);
+
+  // ---------- estrelas ----------
+  const cv = $('estrelas'), ctx = cv.getContext('2d');
+  let estrelas = [];
+  function montaEstrelas() {
+    cv.width = innerWidth; cv.height = innerHeight;
+    const cores = ['#ffffff', '#ffe600', '#00f0ff', '#ff3ea5', '#b6ff00'];
+    estrelas = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
+      x: Math.random() * cv.width, y: Math.random() * cv.height,
+      r: Math.random() * 1.6 + .3, f: Math.random() * Math.PI * 2, c: cores[Math.random() * cores.length | 0],
+    }));
+  }
+  function desenhaEstrelas(t) {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const e of estrelas) {
+      ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t / 1800 + e.f));
+      ctx.fillStyle = e.c;
+      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+    }
+    setTimeout(() => requestAnimationFrame(desenhaEstrelas), 120); // ~8 fps: leve para papel de parede
+  }
+  montaEstrelas(); requestAnimationFrame(desenhaEstrelas);
+  addEventListener('resize', montaEstrelas);
+
+  // ---------- dados ----------
+  function li(html) { const e = document.createElement('li'); e.append(...html); return e; }
+  function span(cls, txt) { const s = document.createElement('span'); s.className = cls; s.textContent = txt ?? ''; return s; }
+  function vazio(ul, txt) { ul.replaceChildren(li([span('vazio', txt)])); }
+  function chip(v) {
+    const s = span('chip ' + (v == null ? 'neutro' : v > 0 ? 'sobe' : v < 0 ? 'desce' : 'neutro'),
+      v == null ? '—' : (v > 0 ? '▲ ' : v < 0 ? '▼ ' : '') + num(Math.abs(v)) + '%');
+    return s;
+  }
+  const quando = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return isNaN(d) ? String(iso) : (iso.length <= 10 ? 'dia todo' : fmtHora.format(d));
+  };
+  const idade = (iso) => {
+    if (!iso) return '';
+    const min = Math.round((Date.now() - new Date(iso)) / 60000);
+    return min < 1 ? 'agora' : min < 60 ? `há ${min} min` : min < 1440 ? `há ${Math.round(min / 60)} h` : `há ${Math.round(min / 1440)} dias`;
+  };
+
+  function pintaPainel(p) {
+    // agenda
+    const ag = $('agenda-lista');
+    const eventos = p.agenda || [];
+    if (!eventos.length) vazio(ag, 'Nada marcado hoje. Céu limpo ✧');
+    else ag.replaceChildren(...eventos.slice(0, 7).map(e => {
+      const t = span('titulo', e.titulo);
+      if (e.dia && e.dia !== 'hoje') t.append(span('sub', e.dia));
+      if (e.local) t.append(span('sub', e.local));
+      return li([span('quando', quando(e.inicio)), t]);
+    }));
+    $('agenda-rodape').textContent = p.gerado_em ? 'atualizado ' + idade(p.gerado_em) : '';
+
+    // e-mails
+    const em = $('emails-lista');
+    const mails = p.emails || [];
+    if (!mails.length) vazio(em, 'Caixa tranquila. Nenhum e-mail importante.');
+    else em.replaceChildren(...mails.slice(0, 6).map(m => {
+      const t = span('titulo', m.assunto);
+      t.append(span('sub', m.de + (m.quando ? ' · ' + idade(m.quando) : '')));
+      return li([span('de'), t]);
+    }));
+    $('emails-rodape').textContent = p.emails_total ? `${p.emails_total} não lidos na caixa principal` : '';
+
+    // próximos passos
+    const ps = $('passos-lista');
+    const passos = p.proximos_passos || [];
+    if (!passos.length) vazio(ps, 'Sem pendências na memória.');
+    else ps.replaceChildren(...passos.slice(0, 5).map(x => li([span('quando', '→'), span('titulo', x)])));
+  }
+
+  function pintaMercado(m) {
+    const ibov = m.ibov;
+    $('ibov-valor').textContent = ibov ? num(ibov.preco, 0) : '—';
+    $('ibov-var').replaceChildren(ibov ? chip(ibov.var_dia_pct) : '');
+    const mv = $('movers');
+    const col = (titulo, itens) => {
+      const frag = [Object.assign(document.createElement('h3'), { textContent: titulo })];
+      return frag.concat(itens.map(a => {
+        const d = document.createElement('div'); d.className = 'linha';
+        d.append(span('', a.ticker), chip(a.var_dia_pct));
+        return d;
+      }));
+    };
+    const altas = m.altas || [], baixas = m.baixas || [];
+    // intercala as colunas para o grid de 2 colunas
+    const a = col('Maiores altas', altas), b = col('Maiores baixas', baixas);
+    const out = [];
+    for (let i = 0; i < Math.max(a.length, b.length); i++) { out.push(a[i] || document.createElement('div'), b[i] || document.createElement('div')); }
+    mv.replaceChildren(...out);
+    $('mercado-rodape').textContent = m.pregao ? `pregão de ${new Date(m.pregao).toLocaleDateString('pt-BR')} · atualizado ${idade(m.gerado_em)}` : 'sem dados do mercado ainda';
+  }
+
+  const TEXTOS = {
+    dormindo: 'clique no Clovis para ver uma conversa simulada',
+    ouvindo: 'ouvindo…',
+    pensando: 'pensando…',
+    falando: 'falando…',
+    offline: 'Clovis desligado — abra o “Iniciar Clovis”',
+    sem_microfone: 'não encontrei o microfone',
+  };
+  function pintaEstado(e) {
+    $('clovis').dataset.estado = e.estado || 'dormindo';
+    $('status').textContent = e.aviso || TEXTOS[e.estado] || '';
+    const b = $('balao');
+    if (e.resposta || e.pergunta) {
+      b.hidden = false;
+      $('balao-pergunta').textContent = e.pergunta ? '“' + e.pergunta + '”' : '';
+      $('balao-resposta').textContent = e.resposta || '…';
+    }
+  }
+
+  async function busca(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }
+  function pintaNoticias(lista) {
+    const ul = $('noticias-lista');
+    if (!lista.length) return vazio(ul, 'Sem notícias ainda.');
+    ul.replaceChildren(...lista.slice(0, 6).map(n => {
+      const t = span('titulo', n.titulo);
+      const sub = span('sub', n.fonte + (n.quando ? ' · ' + idade(n.quando) : ''));
+      const e = document.createElement('li');
+      if (n.link && n.link.startsWith('https://')) {
+        const a = document.createElement('a'); a.href = n.link; a.target = '_blank'; a.rel = 'noopener';
+        a.append(t, sub); e.append(a);
+      } else e.append(t, sub);
+      return e;
+    }));
+  }
+
+  async function cicloLento() {
+    try { pintaPainel(await busca('/api/painel')); } catch {}
+    try { pintaMercado(await busca('/api/mercado')); } catch {}
+    try { pintaNoticias(await busca('/api/noticias')); } catch {}
+  }
+  async function cicloRapido() {
+    try { pintaEstado(await busca('/api/estado')); }
+    catch { pintaEstado({ estado: 'offline' }); }
+  }
+  cicloLento(); setInterval(cicloLento, 60 * 1000);
+  cicloRapido(); setInterval(cicloRapido, 700);
+
+  $('clovis').addEventListener('click', () => { fetch('/api/ouvir', { method: 'POST' }).catch(() => {}); });
+})();
+</script>
+</body>
+</html>
